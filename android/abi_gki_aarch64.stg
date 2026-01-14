@@ -40150,6 +40150,10 @@ member {
   type_id: 0x04d9e766
 }
 member {
+  id: 0x2300acf6
+  type_id: 0x032cc3ca
+}
+member {
   id: 0x230f36dc
   type_id: 0x0312ab60
 }
@@ -40997,6 +41001,11 @@ member {
 member {
   id: 0x34437040
   type_id: 0x5e23b110
+}
+member {
+  id: 0x34475e10
+  type_id: 0x5e333b62
+  offset: 11968
 }
 member {
   id: 0x3448034d
@@ -47623,6 +47632,12 @@ member {
   offset: 832
 }
 member {
+  id: 0x73400ab9
+  name: "android_kabi_reserve1"
+  type_id: 0x914dbfdc
+  offset: 16
+}
+member {
   id: 0xedc9a6ac
   name: "android_kabi_reserved0"
   type_id: 0x92233392
@@ -48034,12 +48049,6 @@ member {
   name: "android_kabi_reserved1"
   type_id: 0x92233392
   offset: 8000
-}
-member {
-  id: 0x2d0819fe
-  name: "android_kabi_reserved1"
-  type_id: 0x92233392
-  offset: 11968
 }
 member {
   id: 0x2d081a02
@@ -105142,6 +105151,11 @@ member {
   name: "hw_stopped"
   type_id: 0x6720d32f
   offset: 2208
+}
+member {
+  id: 0x6d715c4f
+  name: "hw_timestamp_max_peers"
+  type_id: 0x914dbfdc
 }
 member {
   id: 0x46fd83c9
@@ -214057,6 +214071,15 @@ struct_union {
   }
 }
 struct_union {
+  id: 0x032cc3ca
+  kind: STRUCT
+  definition {
+    bytesize: 4
+    member_id: 0x6d715c4f
+    member_id: 0x73400ab9
+  }
+}
+struct_union {
   id: 0x0366c345
   kind: STRUCT
   definition {
@@ -219410,6 +219433,16 @@ struct_union {
     bytesize: 8
     member_id: 0x23e47945
     member_id: 0x81ca0028
+  }
+}
+struct_union {
+  id: 0x5e333b62
+  kind: UNION
+  definition {
+    bytesize: 8
+    member_id: 0x2300acf6
+    member_id: 0x27000c61
+    member_id: 0x36752b74
   }
 }
 struct_union {
@@ -275482,7 +275515,7 @@ struct_union {
     member_id: 0x350eb9a7
     member_id: 0x0517ef7d
     member_id: 0x5fc9adb3
-    member_id: 0x2d0819fe
+    member_id: 0x34475e10
     member_id: 0x59c3092e
   }
 }
