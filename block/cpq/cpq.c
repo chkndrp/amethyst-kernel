@@ -1390,7 +1390,7 @@ static void __exit cpq_exit(void)
 	elv_unregister(&iosched_cpq_mq);
 }
 
-module_init(cpq_init);
+postcore_initcall(cpq_init);
 module_exit(cpq_exit);
 
 MODULE_AUTHOR("wangshuai12@xiaomi.com");

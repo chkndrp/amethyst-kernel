@@ -635,6 +635,12 @@ static inline bool elv_support_iosched(struct request_queue *q)
  */
 static struct elevator_type *elevator_get_default(struct request_queue *q)
 {
+	struct elevator_type *e;
+
+	e = elevator_get(q, "cpq", false);
+	if (e)
+		return e;
+
 	if (q->tag_set->flags & BLK_MQ_F_NO_SCHED_BY_DEFAULT)
 		return NULL;
 
@@ -782,6 +788,9 @@ ssize_t elv_iosched_store(struct request_queue *q, const char *name,
 
 	if (!elv_support_iosched(q))
 		return count;
+
+	if (task_is_booster(current))
+        return count;
 
 	ret = __elevator_change(q, name);
 	if (!ret)
