@@ -109,9 +109,19 @@ ifeq ($(CONFIG_AS_HAS_ARMV8_5), y)
 asm-arch := armv8.5-a
 endif
 
+ifeq ($(CONFIG_ARCH_QCOM),y)
+SNAPDRAGON_FLAGS := -march=armv9-a+crypto+i8mm+bf16
+SNAPDRAGON_FLAGS += $(call cc-option,-mtune=cortex-a720)
+
+KBUILD_AFLAGS  += $(SNAPDRAGON_FLAGS)
+KBUILD_CFLAGS  += $(SNAPDRAGON_FLAGS) \
+    -Wa,-march=armv9-a+crypto+i8mm+bf16 \
+    -DARM64_ASM_ARCH='"armv9-a"'
+else
 ifdef asm-arch
-KBUILD_CFLAGS	+= -Wa,-march=$(asm-arch) \
-		   -DARM64_ASM_ARCH='"$(asm-arch)"'
+KBUILD_CFLAGS += -Wa,-march=$(asm-arch) \
+           -DARM64_ASM_ARCH='"$(asm-arch)"'
+endif
 endif
 
 ifeq ($(CONFIG_SHADOW_CALL_STACK), y)
