@@ -2320,6 +2320,7 @@ static char *custom_module_blacklist[] = {
 #if IS_BUILTIN(CONFIG_CPQ_IOSCHED)
 	"cpq",
 #endif
+	"kheaders",
 };
 
 static bool blacklisted(const char *module_name)
