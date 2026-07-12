@@ -2320,6 +2320,15 @@ static char *custom_module_blacklist[] = {
 #if IS_BUILTIN(CONFIG_CPQ_IOSCHED)
 	"cpq",
 #endif
+#if IS_ENABLED(CONFIG_CORESIGHT_PLACEHOLDER) || IS_ENABLED(CONFIG_CORESIGHT_AMBA_PLACEHOLDER)
+	"coresight", "coresight_tmc", "coresight_cti", 
+    "coresight_tmc_sec", "coresight_tpdm", "coresight_remote_etm", 
+    "coresight_tgu", "coresight_tpda", "coresight_trace_noc", 
+    "coresight_dummy", "coresight_funnel", "coresight_replicator", 
+    "coresight_hwevent", "coresight_stm", "coresight_csr",
+    "usb_f_qdss", "stm_core", "stm_ftrace", "stm_heartbeat", 
+    "stm_p_ost", "stm_console",
+#endif
 	"kheaders",
 };
 
