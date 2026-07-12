@@ -134,6 +134,7 @@ filegroup(
         "android/abi_gki_aarch64_wonder",
         "android/abi_gki_aarch64_xiaomi",
         "android/abi_gki_aarch64_zebra",
+        "android/abi_gki_aarch64_chickernel",
     ],
     visibility = ["//visibility:public"],
 )
