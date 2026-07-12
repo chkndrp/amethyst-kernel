@@ -1,0 +1,4 @@
+[abi_symbol_list]
+  coresight_register
+  coresight_unregister
+  coresight_get_platform_data
