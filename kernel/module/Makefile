@@ -53,3 +53,22 @@ include/generated/gki_module_protected_exports.h: $(ABI_PROTECTED_EXPORTS_FILE) 
 	$(Q)$(CONFIG_SHELL) $(srctree)/scripts/gen_gki_modules_headers.sh $@ \
 	"$(srctree)" \
 	$(ABI_PROTECTED_EXPORTS_FILE)
+
+$(obj)/version.o: $(obj)/abi_gki_crc_whitelist.gen.h
+$(obj)/abi_gki_crc_whitelist.gen.h: FORCE
+	@echo "  GEN     $@"
+	@rm -f $@
+
+	@if [ -f "$(srctree)/android/abi_gki_aarch64_chickernel" ]; \
+		then \
+			while read -r line || [ -n "$$line" ]; \
+				do \
+					clean=$$(echo "$$line" | tr -d '[:space:]\r'); \
+					if [ -n "$$clean" ] && [ "$$clean" != "[abi_symbol_list]" ]; \
+						then \
+							echo "\"$$clean\"," >> $@; \
+					fi; \
+			done < $(srctree)/android/abi_gki_aarch64_chickernel; \
+		fi
+
+clean-files += abi_gki_crc_whitelist.gen.h

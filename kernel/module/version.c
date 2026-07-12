@@ -10,6 +10,11 @@
 #include <linux/printk.h>
 #include "internal.h"
 
+static const char *const gki_crc_whitelist[] = {
+#include "abi_gki_crc_whitelist.gen.h"
+    NULL
+};
+
 int check_version(const struct load_info *info,
 		  const char *symname,
 			 struct module *mod,
@@ -41,6 +46,12 @@ int check_version(const struct load_info *info,
 		crcval = *crc;
 		if (versions[i].crc == crcval)
 			return 1;
+
+        for (unsigned int j = 0; j < ARRAY_SIZE(gki_crc_whitelist); j++) {
+            if (gki_crc_whitelist[j] && strcmp(symname, gki_crc_whitelist[j]) == 0)
+                return 1;
+        }
+
 		pr_debug("Found checksum %X vs module %lX\n",
 			 crcval, versions[i].crc);
 		goto bad_version;
