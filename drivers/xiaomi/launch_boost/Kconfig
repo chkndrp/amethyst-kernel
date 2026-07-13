@@ -1,6 +1,6 @@
 config MI_LAUNCH_BOOST
 	tristate "Launch boost"
 	help
-	  This driver used for preread io for app cold launch.
-      
+      This driver used for preread io for app cold launch.
+
       Imported from flourite-v-oss (LA.VENDOR.14.3.0.r1-14500-r1.0.r1_00042.0)
