@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Mi dump display
+#
+
+config MI_DUMP_DISPLAY
+	tristate "Dump backtrace to memory on panic"
+	default y
+	help
+      Imported from flourite-v-oss (LA.VENDOR.14.3.0.r1-14500-r1.0.r1_00042.0)
