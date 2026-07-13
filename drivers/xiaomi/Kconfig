@@ -1,2 +1,14 @@
+
+menuconfig XIAOMI
+	bool "Xiaomi"
+	help
+      Build the imported Xiaomi stuff
+
+if XIAOMI
+
 source "drivers/xiaomi/dump_display/Kconfig"
 source "drivers/xiaomi/hyperenhance/Kconfig"
+source "drivers/xiaomi/sandbox/Kconfig"
+source "drivers/xiaomi/launch_boost/Kconfig"
+
+endif # XIAOMI
