@@ -1,0 +1,14 @@
+config HYPERENHANCE
+    bool "HyperEnhance"
+    help
+      HyperEnhance scheduler code
+
+	  Imported from flourite-v-oss (LA.VENDOR.14.3.0.r1-14500-r1.0.r1_00042.0)
+
+config MI_HYPERFRAME
+	tristate "HyperFrame"
+	depends on HYPERENHANCE
+	help
+	  Enhance performance and improve fluency
+	  
+	  Imported from flourite-v-oss (LA.VENDOR.14.3.0.r1-14500-r1.0.r1_00042.0)
