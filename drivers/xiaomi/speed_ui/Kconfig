@@ -1,0 +1,4 @@
+config SPEED_UI
+  tristate "Xiaomi SpeedUI"
+  help
+    Imported from flourite-v-oss (LA.VENDOR.14.3.0.r1-14500-r1.0.r1_00042.0)
