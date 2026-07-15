@@ -25,30 +25,28 @@
 #include "../blk-mq-tag.h"
 #include "../blk-mq-sched.h"
 
-static const int read_expire = HZ / 2;  /* max time before a read is submitted. */
-static const int write_expire = 5 * HZ; /* ditto for writes, these limits are SOFT! */
+static const int read_expire = HZ / 4;  /* max time before a read is submitted. */
+static const int write_expire = 4 * HZ; /* ditto for writes, these limits are SOFT! */
 /*
  * Time after which to dispatch lower priority requests even if higher
  * priority requests are pending.
  */
-static const int prio_aging_expire = 10 * HZ;
-static const int writes_starved = 2;    /* max times reads can starve a write */
-static const int fifo_batch = 16;       /* # of sequential requests treated as one
+static const int prio_aging_expire = 5 * HZ;
+static const int writes_starved = 4;    /* max times reads can starve a write */
+static const int fifo_batch = 8;       /* # of sequential requests treated as one
 				     by the above parameters. For throughput. */
 
-static const unsigned long cpq_fore_timeout = 4000 ; //for 40 times 4KB read (89*40 is almost equal 4000)
-static const unsigned long cpq_back_timeout = 1000 ;
+static const unsigned long cpq_fore_timeout = 8000;
+static const unsigned long cpq_back_timeout = 800;
 
-//data from ufs4.0 + sm8650 (fallback)
 static const unsigned int ufs_timecost_table[2][8] = {
    /*4   8    16   32   64   128  256  512*/
-	{89, 107, 118, 124, 151, 167, 197, 291},//read
-	{50, 54,  56,  61,  65,  86,  136, 168} //write
+	{220, 270, 310, 340, 420, 480, 580, 850},//read
+	{180, 200, 220, 250, 310, 440, 680, 950} //write
 };
 
-
-static u64 cpq_slice_idle = NSEC_PER_SEC / 1000;
-static int cpq_io_threshold = 8;// which is 8 requests has inserted in scheduler but not completed in the whole system
+static u64 cpq_slice_idle = NSEC_PER_SEC / 500;
+static int cpq_io_threshold = 4;
 
 enum cpq_data_dir {
 	CPQ_READ		= READ,
