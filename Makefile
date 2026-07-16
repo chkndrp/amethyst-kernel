@@ -996,6 +996,26 @@ ifdef CONFIG_DEBUG_SECTION_MISMATCH
 KBUILD_CFLAGS += -fno-inline-functions-called-once
 endif
 
+ifdef CONFIG_CC_IS_CLANG
+POLLY_FLAGS := -mllvm -polly \
+               -mllvm -polly-register-tiling \
+               -mllvm -polly-target-vector-register-bitwidth=128 \
+               -mllvm -polly-target-first-level-cache-line-size=64 \
+			   -mllvm -polly-target-1st-cache-level-size=32768 \
+			   -mllvm -polly-target-1st-cache-level-associativity=4 \
+			   -mllvm -polly-target-2nd-cache-level-size=262144 \
+               -mllvm -polly-target-2nd-cache-level-associativity=8 \
+               -mllvm -polly-enable-prune-unprofitable \
+               -mllvm -polly-detect-profitability-min-per-loop-insts=40 \
+               -mllvm -polly-rtc-max-array-disjuncts=8 \
+               -mllvm -polly-rtc-max-parameters=8
+
+ifneq ($(call cc-option,-mllvm -polly),)
+    KBUILD_CFLAGS += $(POLLY_FLAGS)
+    export POLLY_FLAGS
+endif
+endif
+
 # `rustc`'s `-Zfunction-sections` applies to data too (as of 1.59.0).
 ifdef CONFIG_LD_DEAD_CODE_DATA_ELIMINATION
 KBUILD_CFLAGS_KERNEL += -ffunction-sections -fdata-sections
