@@ -2329,7 +2329,11 @@ static char *custom_module_blacklist[] = {
     "usb_f_qdss", "stm_core", "stm_ftrace", "stm_heartbeat", 
     "stm_p_ost", "stm_console",
 #endif
-	"kheaders",
+    "block2mtd", "bsd_comp", "btsdio", "dcc_v2", "ieee802154_6lowpan",
+    "kheaders","l2tp_ppp", "mac802154", "max31760_fan", "nhc_dest", 
+	"nhc_fragment", "nhc_hop","nhc_ipv6", "nhc_udp", "nhc_mobility", 
+	"nhc_routing", "ofpart", "6lowpan", "pppox", "pptp", 
+	"qcom_cpufreq_hw_debug", "qcom_iommu_debug", "spmi_pmic_arb_debug",
 };
 
 static bool blacklisted(const char *module_name)
