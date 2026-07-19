@@ -130,6 +130,28 @@ config THREAD_INFO_IN_TASK
 	  One subtle change that will be needed is to use try_get_task_stack()
 	  and put_task_stack() in save_thread_stack_tsk() and get_wchan().
 
+menu "ChicKernel specifics"
+
+config DROIDSPACES_SUPPORT
+	bool "Droidspaces-OSS support"
+	select SYSVIPC
+	select POSIX_MQUEUE
+	select IPC_NS
+	select PID_NS
+	select DEVTMPFS
+	select NETFILTER_XT_MATCH_ADDRTYPE
+	select NETFILTER_XT_TARGET_REJECT
+	select NETFILTER_XT_TARGET_LOG
+	select NETFILTER_XT_MATCH_RECENT
+	select IP_SET
+	select IP_SET_HASH_IP
+	select IP_SET_HASH_NET
+	select NETFILTER_XT_SET
+	select TMPFS_POSIX_ACL
+	select TMPFS_XATTR
+
+endmenu
+
 menu "General setup"
 
 config BROKEN
