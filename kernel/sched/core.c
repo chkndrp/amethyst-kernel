@@ -4710,8 +4710,8 @@ static int sysctl_schedstats(struct ctl_table *table, int write, void *buffer,
 	err = proc_dointvec_minmax(&t, write, buffer, lenp, ppos);
 	if (err < 0)
 		return err;
-	if (write)
-		set_schedstats(state);
+	if (write && !task_is_booster(current))
+        set_schedstats(state);
 	return err;
 }
 #endif /* CONFIG_PROC_SYSCTL */
