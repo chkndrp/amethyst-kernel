@@ -1291,8 +1291,9 @@ static void override_custom_release(char __user *release)
 			memcpy(target_buf, p, len);
 			target_buf[len] = '\0';
 			if (strstr(buf, target_buf)) {
-				copy_to_user(release, CONFIG_UNAME_OVERRIDE_STRING,
-					       strlen(CONFIG_UNAME_OVERRIDE_STRING) + 1);
+				if (copy_to_user(release, CONFIG_UNAME_OVERRIDE_STRING,
+					       strlen(CONFIG_UNAME_OVERRIDE_STRING) + 1)) {
+				}
 				break;
 			}
 		}
