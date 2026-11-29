@@ -20,7 +20,9 @@ you require something like manual hooks or non-LKM SuSFS.
 Please [report issues here](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/issues), or to [my telegram](https://t.me/chkndrp)
 
 ## 🏗️ Build notes:
-For building, automated builds using actions, [view this wiki](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/wiki/Build-notes)
+For building and doing automated builds using GitHub actions, [view this wiki](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/wiki/Build-notes)
+
+The actual source of this kernel is on the separate [android14-6.1 branch](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/tree/android14-6.1).
 
 ## 🏗️ Kernel quirks
 For any other kernel developers out there. 
