@@ -30,3 +30,15 @@ i will be appending to this list every time i find something:
 
 - Fixed display flicker after merging ~`6.1.142`:
   - [bc1213e37565774cdd9876587cab89f3b633ca3e](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/commit/bc1213e37565774cdd9876587cab89f3b633ca3e)
+
+## ©️ Credits
+I'd like to credit these people for some changes that have been applicable for this device,
+and were cherry-picked:
+
+- [kerneltoast](https://github.com/kerneltoast) - [Pzqqt](https://github.com/Pzqqt)
+- [ztc1997](https://github.com/ztc1997) - [arter97](https://github.com/arter97) - [kdrag0n](https://github.com/kdrag0n)
+
+If you cherry-pick [my own authored](https://stackoverflow.com/a/18754896) changes, i'd like some credit as well.
+
+Respect to the contributors behind the [Android Common Kernel](https://android.googlesource.com/kernel/common/) project, 
+[LLVM](https://github.com/llvm), [ZSTD](https://github.com/meta/zstd), [Linux](https://github.com/torvalds/linux) itself and others. 
