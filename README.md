@@ -20,7 +20,7 @@ you require something like manual hooks or non-LKM SuSFS.
 Please [report issues here](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/issues), or to [my telegram](https://t.me/chkndrp)
 
 ## 🏗️ Build notes:
-For building, automated builds using actions, [view this wiki](https://github.com/chickendrop89/device_xiaomi_unified-kernel/wiki/Build-notes)
+For building, automated builds using actions, [view this wiki](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/wiki/Build-notes)
 
 ## 🏗️ Kernel quirks
 For any other kernel developers out there. 
