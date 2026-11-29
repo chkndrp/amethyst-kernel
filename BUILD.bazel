@@ -194,6 +194,32 @@ define_common_kernels(target_configs = {
     },
 })
 
+write_file(
+    name = "chknkernel_build_config",
+    out = "build.config.chknkernel",
+    content = [
+        "KERNEL_DIR=common",
+        ". ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.aarch64",
+        "DEFCONFIG=chknkernel_defconfig",
+        "MAKE_GOALS=\"Image\"",
+    ],
+)
+
+kernel_build(
+    name = "chknkernel",
+    srcs = [
+        "//common:kernel_aarch64_sources",
+        "//common:build.config.aarch64",
+        "//common:build.config.common",
+        "//common:build.config.constants",
+        "//common:build.config.gki",
+        "//common:build.config.gki.aarch64",
+    ],
+    build_config = ":chknkernel_build_config",
+    make_goals = ["Image"],
+    outs = ["Image"],
+)
+
 # Microdroid is not a real device. The kernel image is built with special
 #  configs to reduce the size. Hence, not using mixed build.
 kernel_build(
