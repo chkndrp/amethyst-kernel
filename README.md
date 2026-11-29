@@ -38,7 +38,7 @@ and were cherry-picked:
 - [kerneltoast](https://github.com/kerneltoast) - [Pzqqt](https://github.com/Pzqqt)
 - [ztc1997](https://github.com/ztc1997) - [arter97](https://github.com/arter97) - [kdrag0n](https://github.com/kdrag0n)
 
-If you cherry-pick [my own authored](https://stackoverflow.com/a/18754896) changes, i'd like some credit as well.
+If you found some of [my own authored](https://stackoverflow.com/a/18754896) commits useful, i'd appreciate some credit as well.
 
 Respect to the contributors behind the [Android Common Kernel](https://android.googlesource.com/kernel/common/) project, 
 [LLVM](https://github.com/llvm), [ZSTD](https://github.com/meta/zstd), [Linux](https://github.com/torvalds/linux) itself and others. 
