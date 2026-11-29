@@ -1,8 +1,5 @@
-# device_xiaomi_amethyst-kernel
-This README is W.I.P (Work in progress)
-
-## 📝 Note:
-This kernel is tuned for this SM7635 device with `8/12/16GB` RAM:
+# ⓘ device_xiaomi_amethyst-kernel
+Custom kernel tuned for this SM7635 device with `8/12/16GB` RAM:
 - Xiaomi Redmi Note _14 Pro Plus_ 5G (`amethyst`)
 
 If your device is not `amethyst` but has a compatible KMI,                
