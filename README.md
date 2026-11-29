@@ -16,4 +16,4 @@ Here are some highlights of device-specific issues that i have found a fix to on
 i will be appending to this list every time i find something:
 
 - Fixed display flicker after merging ~`6.1.142`:
-        - [bc1213e37565774cdd9876587cab89f3b633ca3e](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/commit/bc1213e37565774cdd9876587cab89f3b633ca3e)
+  - [bc1213e37565774cdd9876587cab89f3b633ca3e](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/commit/bc1213e37565774cdd9876587cab89f3b633ca3e)
