@@ -1553,12 +1553,19 @@ struct task_struct {
 #ifdef CONFIG_SYSVIPC
 	ANDROID_KABI_USE(3, struct sysv_sem sysvsem);
 	_ANDROID_KABI_REPLACE(ANDROID_KABI_RESERVE(4); ANDROID_KABI_RESERVE(5), struct sysv_shm sysvshm);
+	ANDROID_KABI_USE(6, struct {
+		/* Save user-dumpable when mm goes away */
+		unsigned	user_dumpable:1;
+		});
 #else
-	ANDROID_KABI_RESERVE(3);
+	ANDROID_KABI_USE(3, struct {
+		/* Save user-dumpable when mm goes away */
+		unsigned	user_dumpable:1;
+		});
 	ANDROID_KABI_RESERVE(4);
 	ANDROID_KABI_RESERVE(5);
-#endif
 	ANDROID_KABI_RESERVE(6);
+#endif
 	ANDROID_KABI_RESERVE(7);
 	ANDROID_KABI_RESERVE(8);
 
