@@ -21,6 +21,8 @@ I will be asking for the full log of the kernel `kmsg`:
 adb shell "su -c dmesg" > kmsg.log
 ```
 
+If flashing resulted in a soft-brick somewhy, you can flash your backup/ROM's boot image from the bootloader mode to get everything working again
+
 ## 🏗️ Build notes:
 For building and doing automated builds using GitHub actions, [view this wiki](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/wiki/Build-notes)
 
