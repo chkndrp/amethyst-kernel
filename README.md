@@ -6,6 +6,10 @@ If your device is not `amethyst` but has a compatible KMI,
 it is not recommended nor supported as the kernel is stripped down
 to support this specific `SoC` and `OEM`.
 
+## 📥 Download
+- 🔗 [Github Releases (Preferred)](https://github.com/chknkernel/device_xiaomi_amethyst-kernel/releases/latest)
+- 🔗 [SourceForge mirror](https://sourceforge.net/projects/xiaomi-amethyst-chknkernel/files/)
+
 ## 💡 Are there any variants with KSU/KSUN/SukiSU/...?
 No, KernelSU developers state that the GKI mode is no longer maintained,
 and the [release distribution of GKI images/zips has been stopped](https://kernelsu.org/guide/installation.html#introduction).
